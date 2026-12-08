@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Highway Traffic Dodge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <header class="hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SPEED</span>
+        <span id="speed" class="hud-value">1.0x</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">BEST</span>
+        <span id="highScore" class="hud-value">0</span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="gameCanvas" width="420" height="640"></canvas>
+
+      <div id="startOverlay" class="overlay">
+        <span class="badge">WEB PROGRAMMING PROJECT</span>
+        <h1>HIGHWAY TRAFFIC</h1>
+        <p class="subtitle">Dodge traffic, increase your speed multiplier, and survive as long as possible.</p>
+
+        <div class="difficulty-group" role="group" aria-label="Difficulty">
+          <button type="button" data-diff="easy" class="diff-btn active">Easy</button>
+          <button type="button" data-diff="medium" class="diff-btn">Medium</button>
+          <button type="button" data-diff="hard" class="diff-btn">Hard</button>
+        </div>
+
+        <button id="startBtn" type="button" class="primary-btn">Start Game</button>
+        <p class="hint">Press <strong>SPACE</strong> to start/restart • Steer with <strong>← →</strong> or <strong>A / D</strong></p>
+      </div>
+
+      <div id="gameOverOverlay" class="overlay hidden">
+        <h2 class="crash-title">CRASHED!</h2>
+        <div class="stats-box">
+          <p>Final Score: <strong id="finalScore">0</strong></p>
+          <p>High Score: <strong id="finalHighScore">0</strong></p>
+          <p>Difficulty: <strong id="finalDiff">Easy</strong></p>
+        </div>
+        <button id="restartBtn" type="button" class="primary-btn">Restart (Space)</button>
+      </div>
+    </main>
+
+    <div class="touch-controls" aria-label="Touch Controls">
+      <button id="leftBtn" type="button">◀ Move Left</button>
+      <button id="rightBtn" type="button">Move Right ▶</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
